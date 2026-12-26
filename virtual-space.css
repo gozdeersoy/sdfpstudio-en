@@ -1,0 +1,52 @@
+/* Entrance on the Virtual Studio Space artwork, and the full-screen number space it opens */
+.virtual-studio .vs-visual.vs-ready{cursor:pointer}
+.vs-enter{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;
+  padding:.35rem .7rem;border:0;border-radius:inherit;background:none;cursor:pointer;
+}
+.vs-enter[hidden]{display:none}
+.vs-enter span{
+  padding:.38rem .75rem;border-radius:99px;background:#d8ff72;color:#101d1a;
+  font:800 .8rem/1.2 var(--head);transition:box-shadow .2s;
+}
+.vs-visual:hover .vs-enter span{box-shadow:0 0 0 4px rgba(216,255,114,.25),0 0 24px rgba(216,255,114,.55)}
+.virtual-studio .vs-enter:focus-visible{outline:3px solid #d8ff72;outline-offset:4px}
+
+.vs-space{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;overflow:hidden;background:#030807;color:#eaf3e8;
+}
+.vs-space::backdrop{background:#030807}
+.vs-space canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.vs-space-leave{
+  position:absolute;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));
+  padding:.65rem 1.1rem;border:1px solid #d8ff72;border-radius:99px;background:rgba(3,8,7,.82);color:#d8ff72;
+  font:800 .9rem/1.2 var(--head);cursor:pointer;
+}
+.vs-space-leave:hover{background:#d8ff72;color:#101d1a}
+.vs-space-leave:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vs-space-hint{
+  position:absolute;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 2rem);margin:0;padding:.5rem 1rem;border-radius:99px;
+  background:rgba(3,8,7,.82);text-align:center;font:600 .9rem/1.35 var(--head);pointer-events:none;
+}
+.vs-space-sound{
+  position:absolute;top:max(1rem,env(safe-area-inset-top));left:max(1rem,env(safe-area-inset-left));
+  padding:.65rem 1.1rem;border:1px solid #d8ff72;border-radius:99px;background:rgba(3,8,7,.82);color:#d8ff72;
+  font:800 .9rem/1.2 var(--head);cursor:pointer;
+}
+.vs-space-sound[aria-pressed="false"]{opacity:.65;text-decoration:line-through}
+.vs-space-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vs-space-slide{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(94vw,1100px,128vh);height:auto;border-radius:12px;box-shadow:0 0 60px rgba(0,0,0,.8);
+  pointer-events:none;opacity:0;visibility:hidden;transition:opacity 4s ease,visibility 0s 4s;
+}
+.vs-space-slide.vs-show{opacity:1;visibility:visible;transition:opacity 4s ease}
+html.vs-space-open{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .vs-space[open]{animation:vs-space-in .5s ease-out}
+  .vs-space-hint{animation:vs-space-hint 1s 6s ease-in forwards}
+  @keyframes vs-space-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+  @keyframes vs-space-hint{to{opacity:0}}
+}
